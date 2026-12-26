@@ -1,12 +1,12 @@
-import { notFound } from "next/navigation";
-import { isAxiosError } from "axios";
+import { notFound } from 'next/navigation';
+import { isAxiosError } from 'axios';
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
-} from "@tanstack/react-query";
-import { fetchNoteById } from "@/lib/api/notes";
-import NoteDetailsClient from "./NoteDetails.client";
+} from '@tanstack/react-query';
+import { fetchNoteById } from '@/lib/api/notes';
+import NoteDetailsClient from './NoteDetails.client';
 
 interface NoteDetailsProps {
   params: Promise<{ id: string }>;
@@ -18,7 +18,7 @@ export default async function NoteDetails({ params }: NoteDetailsProps) {
 
   try {
     await queryClient.fetchQuery({
-      queryKey: ["note", id],
+      queryKey: ['note', id],
       queryFn: () => fetchNoteById(id),
     });
   } catch (error) {

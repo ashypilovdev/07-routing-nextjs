@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import css from "./LayoutNotes.module.css";
+import type { ReactNode } from 'react';
+import css from './LayoutNotes.module.css';
 
 interface NotesLayoutProps {
   children: ReactNode;

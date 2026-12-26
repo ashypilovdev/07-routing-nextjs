@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 interface NoteDetailsErrorProps {
   error: Error & { digest?: string };

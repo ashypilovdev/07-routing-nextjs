@@ -1,5 +1,5 @@
-import type { Note, NoteTag } from "@/types/note";
-import { api } from "./client";
+import type { Note, NoteTag } from '@/types/note';
+import { api } from './client';
 
 export interface FetchNotesParams {
   page?: number;
@@ -22,14 +22,14 @@ export interface CreateNoteParams {
 export const fetchNotes = async ({
   page = 1,
   perPage = 12,
-  search = "",
+  search = '',
   tag,
 }: FetchNotesParams): Promise<FetchNotesResponse> => {
   const params: FetchNotesParams = { page, perPage };
   if (search.trim()) params.search = search.trim();
   if (tag) params.tag = tag;
 
-  const { data } = await api.get<FetchNotesResponse>("/notes", { params });
+  const { data } = await api.get<FetchNotesResponse>('/notes', { params });
   return data;
 };
 
@@ -39,7 +39,7 @@ export const fetchNoteById = async (id: string): Promise<Note> => {
 };
 
 export const createNote = async (newNote: CreateNoteParams): Promise<Note> => {
-  const { data } = await api.post<Note>("/notes", newNote);
+  const { data } = await api.post<Note>('/notes', newNote);
   return data;
 };
 

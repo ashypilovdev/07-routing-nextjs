@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { NOTE_TAGS } from "@/types/note";
-import css from "./SidebarNotes.module.css";
+import Link from 'next/link';
+import { NOTE_TAGS } from '@/types/note';
+import css from './SidebarNotes.module.css';
 
 export default function SidebarNotes() {
   return (

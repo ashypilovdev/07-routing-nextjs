@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useDebouncedCallback } from "use-debounce";
-import { fetchNotes } from "@/lib/api/notes";
-import type { NoteTag } from "@/types/note";
-import SearchBox from "@/components/SearchBox/SearchBox";
-import Pagination from "@/components/Pagination/Pagination";
-import NoteList from "@/components/NoteList/NoteList";
-import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteForm";
-import Loader from "@/components/Loader/Loader";
-import css from "./NotesPage.module.css";
+import { useState } from 'react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useDebouncedCallback } from 'use-debounce';
+import { fetchNotes } from '@/lib/api/notes';
+import type { NoteTag } from '@/types/note';
+import SearchBox from '@/components/SearchBox/SearchBox';
+import Pagination from '@/components/Pagination/Pagination';
+import NoteList from '@/components/NoteList/NoteList';
+import Modal from '@/components/Modal/Modal';
+import NoteForm from '@/components/NoteForm/NoteForm';
+import Loader from '@/components/Loader/Loader';
+import css from './NotesPage.module.css';
 
 interface NotesClientProps {
   perPage: number;
@@ -20,11 +20,11 @@ interface NotesClientProps {
 
 export default function NotesClient({ perPage, tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isSuccess } = useQuery({
-    queryKey: ["notes", { tag, page, search }],
+    queryKey: ['notes', { tag, page, search }],
     queryFn: () => fetchNotes({ page, perPage, search, tag }),
     placeholderData: keepPreviousData,
     // Let the error.tsx of this segment render the error state

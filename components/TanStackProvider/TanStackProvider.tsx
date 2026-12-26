@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useState, type ReactNode } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState, type ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 interface TanStackProviderProps {
   children: ReactNode;
@@ -16,7 +16,7 @@ export default function TanStackProvider({ children }: TanStackProviderProps) {
             staleTime: 60 * 1000,
           },
         },
-      }),
+      })
   );
 
   return (

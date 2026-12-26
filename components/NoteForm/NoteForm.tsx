@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from "formik";
-import * as Yup from "yup";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createNote } from "@/lib/api/notes";
-import { NOTE_TAGS, type NoteTag } from "@/types/note";
-import css from "./NoteForm.module.css";
+import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
+import * as Yup from 'yup';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { createNote } from '@/lib/api/notes';
+import { NOTE_TAGS, type NoteTag } from '@/types/note';
+import css from './NoteForm.module.css';
 
 interface NoteFormProps {
   onClose: () => void;
@@ -18,18 +18,18 @@ interface NoteFormValues {
 }
 
 const initialValues: NoteFormValues = {
-  title: "",
-  content: "",
-  tag: "Todo",
+  title: '',
+  content: '',
+  tag: 'Todo',
 };
 
 const validationSchema = Yup.object({
   title: Yup.string()
-    .min(3, "Title must be at least 3 characters")
-    .max(50, "Title must be at most 50 characters")
-    .required("Title is required"),
-  content: Yup.string().max(500, "Content must be at most 500 characters"),
-  tag: Yup.string().oneOf(NOTE_TAGS, "Invalid tag").required("Tag is required"),
+    .min(3, 'Title must be at least 3 characters')
+    .max(50, 'Title must be at most 50 characters')
+    .required('Title is required'),
+  content: Yup.string().max(500, 'Content must be at most 500 characters'),
+  tag: Yup.string().oneOf(NOTE_TAGS, 'Invalid tag').required('Tag is required'),
 });
 
 export default function NoteForm({ onClose }: NoteFormProps) {
@@ -38,14 +38,14 @@ export default function NoteForm({ onClose }: NoteFormProps) {
   const { mutate, isPending } = useMutation({
     mutationFn: createNote,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
       onClose();
     },
   });
 
   const handleSubmit = (
     values: NoteFormValues,
-    actions: FormikHelpers<NoteFormValues>,
+    actions: FormikHelpers<NoteFormValues>
   ) => {
     mutate(values, {
       onSuccess: () => actions.resetForm(),
@@ -107,7 +107,7 @@ export default function NoteForm({ onClose }: NoteFormProps) {
               className={css.submitButton}
               disabled={!isValid || !dirty || isPending}
             >
-              {isPending ? "Creating..." : "Create note"}
+              {isPending ? 'Creating...' : 'Create note'}
             </button>
           </div>
         </Form>
