@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
-import { fetchNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/notes";
+import type { NoteTag } from "@/types/note";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Pagination from "@/components/Pagination/Pagination";
 import NoteList from "@/components/NoteList/NoteList";
@@ -14,19 +15,19 @@ import css from "./NotesPage.module.css";
 
 interface NotesClientProps {
   perPage: number;
+  tag?: NoteTag;
 }
 
-export default function NotesClient({ perPage }: NotesClientProps) {
+export default function NotesClient({ perPage, tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isSuccess } = useQuery({
-    queryKey: ["notes", page, search],
-    queryFn: () => fetchNotes({ page, perPage, search }),
+    queryKey: ["notes", { tag, page, search }],
+    queryFn: () => fetchNotes({ page, perPage, search, tag }),
     placeholderData: keepPreviousData,
-    refetchOnMount: false,
-    // Let app/notes/error.tsx render the error state
+    // Let the error.tsx of this segment render the error state
     throwOnError: true,
   });
 

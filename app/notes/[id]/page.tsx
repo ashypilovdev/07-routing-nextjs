@@ -1,9 +1,11 @@
+import { notFound } from "next/navigation";
+import { isAxiosError } from "axios";
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { fetchNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api/notes";
 import NoteDetailsClient from "./NoteDetails.client";
 
 interface NoteDetailsProps {
@@ -14,10 +16,15 @@ export default async function NoteDetails({ params }: NoteDetailsProps) {
   const { id } = await params;
   const queryClient = new QueryClient();
 
-  await queryClient.prefetchQuery({
-    queryKey: ["note", id],
-    queryFn: () => fetchNoteById(id),
-  });
+  try {
+    await queryClient.fetchQuery({
+      queryKey: ["note", id],
+      queryFn: () => fetchNoteById(id),
+    });
+  } catch (error) {
+    if (isAxiosError(error) && error.response?.status === 404) notFound();
+    // Any other error is left to the client, which retries the request
+  }
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

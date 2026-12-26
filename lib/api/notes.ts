@@ -1,17 +1,11 @@
-import axios from "axios";
 import type { Note, NoteTag } from "@/types/note";
-
-const api = axios.create({
-  baseURL: "https://notehub-public.goit.study/api",
-  headers: {
-    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-  },
-});
+import { api } from "./client";
 
 export interface FetchNotesParams {
   page?: number;
   perPage?: number;
   search?: string;
+  tag?: NoteTag;
 }
 
 export interface FetchNotesResponse {
@@ -29,9 +23,11 @@ export const fetchNotes = async ({
   page = 1,
   perPage = 12,
   search = "",
+  tag,
 }: FetchNotesParams): Promise<FetchNotesResponse> => {
   const params: FetchNotesParams = { page, perPage };
   if (search.trim()) params.search = search.trim();
+  if (tag) params.tag = tag;
 
   const { data } = await api.get<FetchNotesResponse>("/notes", { params });
   return data;
