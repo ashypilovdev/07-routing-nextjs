@@ -3,7 +3,7 @@
 import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
 import * as Yup from 'yup';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createNote } from '@/lib/api/notes';
+import { createNote } from '@/lib/api';
 import { NOTE_TAGS, type NoteTag } from '@/types/note';
 import css from './NoteForm.module.css';
 
